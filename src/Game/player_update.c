@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 14:07:25 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/09 17:07:41 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/10 17:33:04 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,8 @@ void	move_player(t_game *game, int dx, int dy, char direction)
 
 	new_x = game->x_player + dx;
 	new_y = game->y_player + dy;
+	if (new_y < 0 || new_y >= game->row || new_x < 0 || new_x >= game->colum)
+		return ;
 	if (game->map[new_y][new_x] == '1')
 		return ;
 	if (game->map[new_y][new_x] == 'E' && game->n_colect != 0)

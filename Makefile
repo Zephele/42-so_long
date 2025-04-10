@@ -30,7 +30,7 @@ clean:
 
 fclean: clean
 		@make fclean -C libs/libft
-		@make fclean -C libs/minilibx-linux
+		@make clean -C libs/minilibx-linux
 		${RM} ${NAME}
 		${RM} $(LIBFT)
 

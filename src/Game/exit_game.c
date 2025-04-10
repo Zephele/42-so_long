@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 17:23:15 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/09 16:49:48 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/10 17:47:11 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ void	free_map(char **map)
 	int	i;
 
 	i = 0;
+	if (!map)
+		return ;
 	while (map[i])
 	{
 		free(map[i]);
@@ -25,10 +27,19 @@ void	free_map(char **map)
 	free(map);
 }
 
+void	print_error(char	*str)
+{
+	ft_putstr_fd("Error\n", 1);
+	ft_putstr_fd(str, 1);
+	exit(EXIT_FAILURE);
+}
+
 int	exit_game(t_game *game)
 {
 	if (game->map)
 		free_map(game->map);
+	if (game->mapcopy)
+		free_map(game->mapcopy);
 	if (game->img_backgroud)
 		mlx_destroy_image(game->mlx, game->img_backgroud);
 	if (game->img_wall)

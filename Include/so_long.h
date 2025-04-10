@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/04 15:21:37 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/09 14:03:33 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/10 15:01:09 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,9 @@ typedef struct s_game
 	void	*mlx;
 	void	*win;
 	char	**map;
+	char	**mapcopy;
+	int		row;
+	int		colum;
 	int		map_w;
 	int		map_h;
 	void	*img_backgroud;
@@ -57,8 +60,11 @@ typedef struct s_game
 # define KEY_RIGHT 65363
 
 //MAP
-char	**read_map(char *path);
+void	read_map(t_game *game, char *path);
+void	flood_fill(t_game *game, int move_x, int move_y);
+void	find_player_position(t_game *game, int *x, int *y);
 int		map_checker(t_game *game);
+int		validate_map(t_game *game);
 
 //GRAPHIC
 int		render_map(t_game *game);
@@ -70,6 +76,7 @@ int		keypress(int keycode, t_game *game);
 void	gameplay(t_game *game);
 
 //FREE_EXIT
+void	print_error(char	*str);
 void	free_map(char **map);
 int		exit_game(t_game *game);
 

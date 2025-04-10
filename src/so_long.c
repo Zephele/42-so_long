@@ -6,24 +6,32 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 16:54:14 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/10 11:08:46 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/10 17:57:43 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../Include/so_long.h"
+
+void	verify_mapname(char	*map_name)
+{
+	size_t	len;
+
+	len = ft_strlen(map_name);
+	if (map_name[len - 3] != 'b' || map_name[len - 2] != 'e'
+		|| map_name[len - 1] != 'r' || map_name[len - 4] != '.')
+		print_error("File extension is wrong\n");
+}
 
 int	main(int argc, char *argv[])
 {
 	t_game	game;
 
 	if (argc != 2)
-	{
-		ft_putstr_fd("Error\nSyntaxError\n", 1);
-		exit (1);
-	}
+		print_error("SyntaxError\n");
+	verify_mapname(argv[1]);
 	if (argc == 2)
 	{
-		game.map = read_map(argv[1]);
+		read_map(&game, argv[1]);
 		if (!map_checker(&game))
 		{
 			ft_putstr_fd("Error\nInvalid Map\n", 1);
