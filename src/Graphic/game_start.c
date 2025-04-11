@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 12:59:44 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/10 16:55:30 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/11 20:32:11 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,9 @@ void	game_start(t_game *game)
 	size_window_start(game);
 	game->win = mlx_new_window(game->mlx, game->map_w, game->map_h, "so_long");
 	game->moves = 0;
+	put_moves(game);
 	game->endgame = 0;
+	game->moves = 1;
 	start_image(game);
 	render_map(game);
 }

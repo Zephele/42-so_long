@@ -3,7 +3,7 @@ LIBFT		= libft.a
 MINILIBX	= libmlx.a
 SRCS		= ./src/so_long.c ./src/Map/read_map.c ./src/Map/map_checker.c \
 	./src/Graphic/game_start.c ./src/Graphic/render_map.c ./src/Game/gameplay.c \
-	./src/Game/player_update.c ./src/Game/exit_game.c
+	./src/Game/player_update.c ./src/Game/exit_game.c ./src/Map/map_checker_2.c
 OBJC		= $(patsubst ./src/%.c, $(OBJ_DIR)/%.o, $(SRCS))
 OBJ_DIR		= obj
 CC			= cc

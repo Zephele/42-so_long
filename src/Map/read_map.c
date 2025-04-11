@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 14:24:19 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/10 17:30:40 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/11 20:30:39 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ void	read_map(t_game *game, char *path)
 	}
 	game->map = ft_split(holder_map, '\n');
 	game->mapcopy = ft_split(holder_map, '\n');
+	game->mapcopy2 = ft_split(holder_map, '\n');
 	free(holder_map);
 	close(fd);
 }
@@ -93,4 +94,12 @@ int	validate_map(t_game *game)
 		i++;
 	}
 	return (1);
+}
+
+void	init_args(t_game *game)
+{
+	game->row = 0;
+	game->colum = 0;
+	game->x_player = 0;
+	game->y_player = 0;
 }

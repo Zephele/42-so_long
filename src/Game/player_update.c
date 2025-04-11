@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 14:07:25 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/10 17:33:04 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/11 20:32:37 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static void	zero_colect(t_game *game)
 	ft_putstr_fd(" moves!", 1);
 }
 
-static void	put_moves(t_game *game)
+void	put_moves(t_game *game)
 {
 	ft_putstr_fd("Moves: ", 1);
 	ft_putnbr_fd(game->moves, 1);

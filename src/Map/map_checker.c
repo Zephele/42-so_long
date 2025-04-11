@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 15:21:33 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/11 17:11:26 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/11 20:31:04 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,13 +76,10 @@ static int	is_validate(t_game *game, char **map)
 			x++;
 		}
 	}
-	x = 0;
-	y = 0;
-	find_player_position(game, &x, &y);
-	flood_fill(game, x, y);
-	if (validate_map(game) == 0)
+	if (map_checker_fill(game) == 0)
 	{
 		free_map (game->mapcopy);
+		free_map (game->mapcopy2);
 		return (0);
 	}
 	return (1);
@@ -121,13 +118,14 @@ int	map_checker(t_game *game)
 {
 	int	i;
 
-	game->colum = ft_strlen(game->map[0]);
-	i = 0;
-	while (game->map[i])
-		i++;
-	game->row = i;
+	init_args(game);
 	if (is_rectangular(game->map))
 	{
+		game->colum = ft_strlen(game->map[0]);
+		i = 0;
+		while (game->map[i])
+			i++;
+		game->row = i;
 		if (is_wall(game->map)
 			&& is_validate(game, game->map) && is_ecp(game))
 			return (1);

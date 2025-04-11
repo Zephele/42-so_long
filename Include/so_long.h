@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/04 15:21:37 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/10 15:01:09 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/11 20:38:10 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ typedef struct s_game
 	void	*win;
 	char	**map;
 	char	**mapcopy;
+	char	**mapcopy2;
 	int		row;
 	int		colum;
 	int		map_w;
@@ -62,9 +63,8 @@ typedef struct s_game
 //MAP
 void	read_map(t_game *game, char *path);
 void	flood_fill(t_game *game, int move_x, int move_y);
+void	flood_fill_2(t_game *game, int x, int y);
 void	find_player_position(t_game *game, int *x, int *y);
-int		map_checker(t_game *game);
-int		validate_map(t_game *game);
 
 //GRAPHIC
 int		render_map(t_game *game);
@@ -74,10 +74,18 @@ void	game_start(t_game *game);
 void	move_player(t_game *game, int dx, int dy, char direction);
 int		keypress(int keycode, t_game *game);
 void	gameplay(t_game *game);
+void	put_moves(t_game *game);
 
 //FREE_EXIT
 void	print_error(char	*str);
 void	free_map(char **map);
 int		exit_game(t_game *game);
+
+//CHECKERS
+int		map_checker(t_game *game);
+int		validate_map(t_game *game);
+int		validate_path(t_game *game);
+int		map_checker_fill(t_game *game);
+void	init_args(t_game *game);
 
 #endif
