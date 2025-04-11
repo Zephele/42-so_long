@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 15:21:33 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/10 17:48:10 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/11 17:11:26 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,8 +96,8 @@ static int	is_ecp(t_game *game)
 	game->n_colect = 0;
 	game->n_player = 0;
 	game->n_exit = 0;
-	y = 0;
-	while (game->map[y])
+	y = -1;
+	while (game->map[++y])
 	{
 		x = 0;
 		while (game->map[y][x])
@@ -110,9 +110,9 @@ static int	is_ecp(t_game *game)
 				game->n_player++;
 			x++;
 		}
-		y++;
 	}
-	if (game->n_exit == 0 || game->n_colect == 0 || game->n_player != 1)
+	if (game->n_exit == 0 || game->n_exit > 1
+		|| game->n_colect == 0 || game->n_player != 1)
 		return (0);
 	return (1);
 }
