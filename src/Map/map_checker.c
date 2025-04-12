@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 15:21:33 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/11 20:31:04 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/11 21:23:10 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,11 +77,7 @@ static int	is_validate(t_game *game, char **map)
 		}
 	}
 	if (map_checker_fill(game) == 0)
-	{
-		free_map (game->mapcopy);
-		free_map (game->mapcopy2);
 		return (0);
-	}
 	return (1);
 }
 
