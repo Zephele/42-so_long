@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 16:54:14 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/10 17:57:43 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/11 21:07:38 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,8 @@ int	main(int argc, char *argv[])
 		{
 			ft_putstr_fd("Error\nInvalid Map\n", 1);
 			free_map(game.map);
+			free_map(game.mapcopy);
+			free_map(game.mapcopy2);
 			exit(1);
 		}
 		else
