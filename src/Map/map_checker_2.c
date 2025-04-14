@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 20:31:31 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/11 20:31:39 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/14 11:27:02 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ void	flood_fill_2(t_game *game, int x, int y)
 {
 	if (x < 0 || y < 0 || x >= game->row || y >= game->colum)
 		return ;
-
 	if (game->mapcopy2[x][y] == 'E')
 		game->mapcopy2[x][y] = '1';
 	if (game->mapcopy2[x][y] == '1' || game->mapcopy2[x][y] == 'X')
