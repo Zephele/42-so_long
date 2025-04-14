@@ -6,13 +6,13 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 15:21:33 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/11 21:23:10 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/14 15:52:16 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../Include/so_long.h"
 
-static int	is_rectangular(char **map)
+int	is_rectangular(char **map)
 {
 	int	y;
 
@@ -32,7 +32,7 @@ static int	is_rectangular(char **map)
 	return (1);
 }
 
-static int	is_wall(char **map)
+int	is_wall(char **map)
 {
 	int	y;
 	int	x;
@@ -59,7 +59,7 @@ static int	is_wall(char **map)
 	return (1);
 }
 
-static int	is_validate(t_game *game, char **map)
+int	is_validate(char **map)
 {
 	int	y;
 	int	x;
@@ -76,12 +76,10 @@ static int	is_validate(t_game *game, char **map)
 			x++;
 		}
 	}
-	if (map_checker_fill(game) == 0)
-		return (0);
 	return (1);
 }
 
-static int	is_ecp(t_game *game)
+int	is_ecp(t_game *game)
 {
 	int	y;
 	int	x;
@@ -123,7 +121,8 @@ int	map_checker(t_game *game)
 			i++;
 		game->row = i;
 		if (is_wall(game->map)
-			&& is_validate(game, game->map) && is_ecp(game))
+			&& is_validate(game->map) && is_ecp(game)
+			&& (map_checker_fill(game)))
 			return (1);
 		return (0);
 	}

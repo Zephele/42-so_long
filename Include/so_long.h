@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/04 15:21:37 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/11 20:38:10 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/14 15:43:07 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,5 +87,10 @@ int		validate_map(t_game *game);
 int		validate_path(t_game *game);
 int		map_checker_fill(t_game *game);
 void	init_args(t_game *game);
+void	print_errors(t_game *game);
+int		is_ecp(t_game *game);
+int		is_validate(char **map);
+int		is_wall(char **map);
+int		is_rectangular(char **map);
 
 #endif

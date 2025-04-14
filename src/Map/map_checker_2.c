@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 20:31:31 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/14 11:27:02 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/14 17:03:09 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,4 +66,26 @@ int	map_checker_fill(t_game *game)
 	if (validate_map(game) == 0)
 		return (0);
 	return (1);
+}
+
+static void	maps_frees(t_game *game, char *str)
+{
+	free_map(game->map);
+	free_map(game->mapcopy);
+	free_map(game->mapcopy2);
+	print_error(str);
+}
+
+void	print_errors(t_game *game)
+{
+	if (is_rectangular(game->map) == 0)
+		maps_frees(game, "Map is not rectangular");
+	else if (is_wall(game->map) == 0)
+		maps_frees(game, "Map is not surrounded by walls");
+	else if (is_validate(game->map) == 0)
+		maps_frees(game, "Map contains invalid characters");
+	else if (is_ecp(game) == 0)
+		maps_frees(game, "Invalid number of players/exits/collectibles");
+	else if (map_checker_fill(game) == 0)
+		maps_frees(game, "No valid path to exit after collecting all items");
 }

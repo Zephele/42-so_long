@@ -6,7 +6,7 @@
 /*   By: ratanaka <ratanaka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 16:54:14 by ratanaka          #+#    #+#             */
-/*   Updated: 2025/04/11 21:07:38 by ratanaka         ###   ########.fr       */
+/*   Updated: 2025/04/14 16:58:41 by ratanaka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,13 +33,7 @@ int	main(int argc, char *argv[])
 	{
 		read_map(&game, argv[1]);
 		if (!map_checker(&game))
-		{
-			ft_putstr_fd("Error\nInvalid Map\n", 1);
-			free_map(game.map);
-			free_map(game.mapcopy);
-			free_map(game.mapcopy2);
-			exit(1);
-		}
+			print_errors(&game);
 		else
 		{
 			game_start(&game);
