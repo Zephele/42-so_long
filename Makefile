@@ -8,7 +8,7 @@ OBJC		= $(patsubst ./src/%.c, $(OBJ_DIR)/%.o, $(SRCS))
 OBJ_DIR		= obj
 CC			= cc
 X11			= -lXext -lX11 -lm
-CFLAGS		= -g3 -Wall -Werror -Wextra
+CFLAGS		= -Wall -Werror -Wextra
 INCLUDE		= -I include
 RM			= rm -rf
 
